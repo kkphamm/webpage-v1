@@ -8,92 +8,101 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body id="desktop">
+    <!-- Persistent Ripple Animation -->
+    <div id="ripple-overlay" class="ripple-overlay">
+        <div class="ripple-container">
+            <div class="ripple-circle"></div>
+            <div class="ripple-circle"></div>
+            <div class="ripple-circle"></div>
+            <div class="ripple-circle"></div>
+        </div>
+    </div>
+
+    <!-- Welcome Popup -->
+    <div id="welcome-popup" class="welcome-popup">
+        <div class="welcome-content">
+            <h2 class="welcome-title">Welcome to Kenny's Environment</h2>
+            <p class="welcome-message">Please feel free to explore and check out my space, have fun!</p>
+            <button class="welcome-btn" id="welcome-close">Get Started</button>
+        </div>
+    </div>
+
     <!-- Desktop Icons -->
     <div class="icon-grid">
         <div class="desktop-icon flex flex-col items-center cursor-pointer text-[#36454F]" data-window="about">
             <div class="w-20 h-20 mb-1 flex items-center justify-center">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-16 h-16">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                    <circle cx="12" cy="7" r="4"/>
-                </svg>
+                <img src="images/about.png" alt="About Me" class="w-16 h-16 object-contain">
             </div>
             <span class="text-sm font-medium">About Me</span>
         </div>
         
         <div class="desktop-icon flex flex-col items-center cursor-pointer text-[#36454F]" data-window="projects">
             <div class="w-20 h-20 mb-1 flex items-center justify-center">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-16 h-16">
-                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                    <line x1="8" y1="21" x2="16" y2="21"/>
-                    <line x1="12" y1="17" x2="12" y2="21"/>
-                </svg>
+                <img src="images/projects.png" alt="Projects" class="w-16 h-16 object-contain">
             </div>
             <span class="text-sm font-medium">Projects</span>
         </div>
         
         <div class="desktop-icon flex flex-col items-center cursor-pointer text-[#36454F]" data-window="contact">
             <div class="w-20 h-20 mb-1 flex items-center justify-center">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-16 h-16">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                    <polyline points="22,6 12,13 2,6"/>
-                </svg>
+                <img src="images/mail.png" alt="Contact" class="w-12 h-12 object-contain">
             </div>
             <span class="text-sm font-medium">Contact</span>
         </div>
         
         <div class="desktop-icon flex flex-col items-center cursor-pointer text-[#36454F]" data-window="hobbies">
             <div class="w-20 h-20 mb-1 flex items-center justify-center">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-16 h-16">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                    <polyline points="14,2 14,8 20,8"/>
-                    <line x1="16" y1="13" x2="8" y2="13"/>
-                    <line x1="16" y1="17" x2="8" y2="17"/>
-                    <polyline points="10,9 9,9 8,9"/>
-                </svg>
+                <img src="images/hobbies.png" alt="Hobbies" class="w-16 h-16 object-contain">
             </div>
             <span class="text-sm font-medium">Hobbies</span>
         </div>
-    </div>
-
-    <!-- Background title text -->
-    <div class="background-title">
-        <h1>Kenny Pham</h1>
+        
+        <div class="desktop-icon flex flex-col items-center cursor-pointer text-[#36454F]" data-window="experience">
+            <div class="w-20 h-20 mb-1 flex items-center justify-center">
+                <img src="images/experience.png" alt="Experience" class="w-10 h-10 object-contain">
+            </div>
+            <span class="text-sm font-medium">Experience</span>
+        </div>
     </div>
 
     <!-- Music Player (Top Right) -->
-    <div class="music-player">
-        <div class="disk-container">
-            <img class="disk" src="images/disc.png" alt="Disc" />
+    <div class="music-player-wrapper">
+        <button class="music-toggle" id="music-toggle" title="Toggle Music Player">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+            </svg>
+        </button>
+        <div class="music-player" id="music-player" style="display: none;">
+            <div class="disk-container">
+                <img class="disk" src="images/disc.png" alt="Disc" />
+            </div>
+            <div class="music-controls">
+                <button class="control-btn" id="prev-btn" title="Previous">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+                        <polygon points="19,20 9,12 19,4"/>
+                        <line x1="5" y1="19" x2="5" y2="5"/>
+                    </svg>
+                </button>
+                <button class="control-btn" id="play-pause-btn" title="Play/Pause">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4" id="play-icon">
+                        <polygon points="5,3 19,12 5,21"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4" id="pause-icon" style="display: none;">
+                        <rect x="6" y="4" width="4" height="16"/>
+                        <rect x="14" y="4" width="4" height="16"/>
+                    </svg>
+                </button>
+                <button class="control-btn" id="next-btn" title="Next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+                        <polygon points="5,4 15,12 5,20"/>
+                        <line x1="19" y1="5" x2="19" y2="19"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="track-status" id="track-status"></div>
         </div>
-        <div class="music-controls">
-            <button class="control-btn" id="prev-btn" title="Previous">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
-                    <polygon points="19,20 9,12 19,4"/>
-                    <line x1="5" y1="19" x2="5" y2="5"/>
-                </svg>
-            </button>
-            <button class="control-btn" id="play-pause-btn" title="Play/Pause">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4" id="play-icon">
-                    <polygon points="5,3 19,12 5,21"/>
-                </svg>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4" id="pause-icon" style="display: none;">
-                    <rect x="6" y="4" width="4" height="16"/>
-                    <rect x="14" y="4" width="4" height="16"/>
-                </svg>
-            </button>
-            <button class="control-btn" id="next-btn" title="Next">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
-                    <polygon points="5,4 15,12 5,20"/>
-                    <line x1="19" y1="5" x2="19" y2="19"/>
-                </svg>
-            </button>
-        </div>
-        <div class="track-status" id="track-status"></div>
-    </div>
-
-    <!-- Random decorative image -->
-    <div id="random-image" class="random-image">
-        <img src="images/dancing_ducky.gif" alt="Dancing ducky" />
     </div>
 
     <!-- Social Media Icons (Bottom Left) -->
@@ -132,32 +141,19 @@
     <!-- Small App Icons (Middle Bottom) -->
     <div class="app-icons">
         <div class="app-icon" data-window="about" title="About Me">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                <circle cx="12" cy="7" r="4"/>
-            </svg>
+            <img src="images/about.png" alt="About Me" class="w-6 h-6 object-contain">
         </div>
         <div class="app-icon" data-window="projects" title="Projects">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6">
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                <line x1="8" y1="21" x2="16" y2="21"/>
-                <line x1="12" y1="17" x2="12" y2="21"/>
-            </svg>
+            <img src="images/projects.png" alt="Projects" class="w-6 h-6 object-contain">
         </div>
         <div class="app-icon" data-window="contact" title="Contact">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-            </svg>
+            <img src="images/mail.png" alt="Contact" class="w-6 h-6 object-contain">
         </div>
         <div class="app-icon" data-window="hobbies" title="Hobbies">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14,2 14,8 20,8"/>
-                <line x1="16" y1="13" x2="8" y2="13"/>
-                <line x1="16" y1="17" x2="8" y2="17"/>
-                <polyline points="10,9 9,9 8,9"/>
-            </svg>
+            <img src="images/hobbies.png" alt="Hobbies" class="w-6 h-6 object-contain">
+        </div>
+        <div class="app-icon" data-window="experience" title="Experience">
+            <img src="images/experience.png" alt="Experience" class="w-6 h-6 object-contain">
         </div>
     </div>
 

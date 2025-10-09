@@ -1,3 +1,36 @@
+// Ripple and Welcome Handler
+window.addEventListener('load', () => {
+    const rippleOverlay = document.getElementById('ripple-overlay');
+    const welcomePopup = document.getElementById('welcome-popup');
+    const desktop = document.getElementById('desktop');
+    const welcomeCloseBtn = document.getElementById('welcome-close');
+    
+    // Phase 1: Pure ripple animation (4 seconds)
+    setTimeout(() => {
+        // Fade out ripple overlay
+        rippleOverlay.classList.add('fade-out');
+        
+        // Remove ripple overlay after fade completes
+        setTimeout(() => {
+            rippleOverlay.remove();
+            
+            // Show welcome popup
+            welcomePopup.classList.add('show');
+        }, 1200);
+    }, 4000); // 4 seconds of ripple animation
+    
+    // Handle welcome popup close
+    welcomeCloseBtn.addEventListener('click', () => {
+        welcomePopup.classList.remove('show');
+        
+        // Show desktop after popup fades out
+        setTimeout(() => {
+            desktop.classList.add('loaded');
+            welcomePopup.remove();
+        }, 800);
+    });
+});
+
 class DesktopEnvironment {
     constructor() {
         this.windows = new Map();
@@ -17,7 +50,6 @@ class DesktopEnvironment {
     init() {
         this.setupIconListeners();
         this.setupDesktopListener();
-        this.positionRandomImage();
         this.positionIcons();
         this.setupClock();
         this.setupAppIconListeners();
@@ -326,7 +358,8 @@ class DesktopEnvironment {
             about: 'About Me',
             projects: 'Projects',
             contact: 'Contact',
-            hobbies: 'Hobbies'
+            hobbies: 'Hobbies',
+            experience: 'Experience'
         };
         return titles[type] || 'Window';
     }
@@ -334,90 +367,133 @@ class DesktopEnvironment {
     getWindowContent(type) {
         const contents = {
             about: `
-                <h2 class="text-2xl font-semibold text-[#36454F] mb-2">About Me</h2>
-                <div class="space-y-4 text-[#36454F]">
-                    <div class="space-y-1">
+                <h2 class="text-2xl font-semibold text-[#36454F] mb-6">About Me</h2>
+                <div class="space-y-6 text-[#36454F]">
+                    <div class="space-y-2">
                         <h3 class="text-xl font-semibold">Kenny Pham</h3>
-                        <p class="text-sm text-[#87A96B]">Aspiring Software Engineer • AI Enthusiast</p>
+                        <p class="text-sm text-[#36454F]">Aspiring Software Engineer • AI Enthusiast</p>
                     </div>
-                    <p>I'm an aspiring Software Engineer passionate about Artificial Intelligence. I'm seeking an internship where I can apply strong analytical skills and my coursework in data structures and algorithms to build impactful software.</p>
-                    <div class="grid grid-cols-1 gap-4">
-                        <div class="p-4 bg-[#F5F5DC] rounded-lg">
-                            <h3 class="font-medium mb-2">Education</h3>
-                            <ul class="text-sm space-y-1">
+                    <p class="leading-relaxed">I'm an aspiring Software Engineer passionate about Artificial Intelligence. I'm seeking an internship where I can apply strong analytical skills and my coursework in data structures and algorithms to build impactful software.</p>
+                    <div class="grid grid-cols-1 gap-6">
+                        <div class="p-6 bg-[#F5F5DC] rounded-lg">
+                            <h3 class="font-medium mb-3">Education</h3>
+                            <ul class="text-sm space-y-2">
                                 <li><span class="font-medium">University of California, Berkeley</span> — Electrical Engineering & Computer Sciences (Present)</li>
                                 <li><span class="font-medium">Irvine Valley College</span> — A.S. Computer Science, A.S. Physics (4.00 GPA), Fall 2023 – May 2025</li>
                             </ul>
                         </div>
-                        <div class="p-4 bg-[#F5F5DC] rounded-lg">
-                            <h3 class="font-medium mb-2">Technical Skills</h3>
+                        <div class="p-6 bg-[#F5F5DC] rounded-lg">
+                            <h3 class="font-medium mb-3">Technical Skills</h3>
                             <p class="text-sm">Java, Python, C++ · OOP · Data Structures & Algorithms · Machine Learning</p>
                         </div>
                     </div>
                 </div>
             `,
             projects: `
-                <h2 class="text-2xl font-semibold text-[#36454F] mb-4">Projects</h2>
-                <div class="space-y-4">
-                    <div class="p-4 border border-[#87A96B] rounded-lg">
-                        <h3 class="font-medium text-[#36454F] mb-2">Web Applications</h3>
-                        <p class="text-sm text-[#36454F] mb-2">Built blogs and portfolio sites as part of The Odin Project, focusing on responsive design, accessibility, and interactive UI patterns. Portfolio available on GitHub.</p>
-                        <span class="text-xs text-[#87A96B]">HTML • CSS • JavaScript</span>
+                <h2 class="text-2xl font-semibold text-[#36454F] mb-6">Projects</h2>
+                <div class="space-y-6">
+                    <div class="project-card p-6 border border-[#36454F] border-opacity-20 rounded-lg transition-all">
+                        <h3 class="font-medium text-[#36454F] mb-3">Web Applications</h3>
+                        <p class="text-sm text-[#36454F] mb-3 leading-relaxed">Built blogs and portfolio sites as part of The Odin Project, focusing on responsive design, accessibility, and interactive UI patterns. Portfolio available on GitHub.</p>
+                        <span class="text-xs text-[#36454F] opacity-60">HTML • CSS • JavaScript</span>
                     </div>
-                    <div class="p-4 border border-[#87A96B] rounded-lg">
-                        <h3 class="font-medium text-[#36454F] mb-2">Heart Disease Prediction</h3>
-                        <p class="text-sm text-[#36454F] mb-2">Implemented Random Forest and Logistic Regression models on a UCI dataset. Included preprocessing, hyperparameter tuning (GridSearchCV), and evaluation via accuracy, confusion matrices, and classification reports.</p>
-                        <span class="text-xs text-[#87A96B]">Python • scikit-learn • Pandas • NumPy</span>
+                    <div class="project-card p-6 border border-[#36454F] border-opacity-20 rounded-lg transition-all">
+                        <h3 class="font-medium text-[#36454F] mb-3">Heart Disease Prediction</h3>
+                        <p class="text-sm text-[#36454F] mb-3 leading-relaxed">Implemented Random Forest and Logistic Regression models on a UCI dataset. Included preprocessing, hyperparameter tuning (GridSearchCV), and evaluation via accuracy, confusion matrices, and classification reports.</p>
+                        <span class="text-xs text-[#36454F] opacity-60">Python • scikit-learn • Pandas • NumPy</span>
                     </div>
-                    <div class="p-4 border border-[#87A96B] rounded-lg">
-                        <h3 class="font-medium text-[#36454F] mb-2">Hey Computer</h3>
-                        <p class="text-sm text-[#36454F] mb-2">A Python voice assistant to open/close applications using a multi-stage pipeline: wake word detection (Picovoice Porcupine), audio capture (PyAudio), and speech-to-text (OpenAI Whisper/Google Speech API).</p>
-                        <span class="text-xs text-[#87A96B]">Python • Porcupine • PyAudio • Whisper</span>
+                    <div class="project-card p-6 border border-[#36454F] border-opacity-20 rounded-lg transition-all">
+                        <h3 class="font-medium text-[#36454F] mb-3">Hey Computer</h3>
+                        <p class="text-sm text-[#36454F] mb-3 leading-relaxed">A Python voice assistant to open/close applications using a multi-stage pipeline: wake word detection (Picovoice Porcupine), audio capture (PyAudio), and speech-to-text (OpenAI Whisper/Google Speech API).</p>
+                        <span class="text-xs text-[#36454F] opacity-60">Python • Porcupine • PyAudio • Whisper</span>
                     </div>
                 </div>
             `,
             contact: `
-                <h2 class="text-2xl font-semibold text-[#36454F] mb-4">Get In Touch</h2>
-                <div class="space-y-4 text-[#36454F]">
-                    <p>I'd love to connect! Whether you have a project in mind or want cafe recommendations, feel free to reach out.</p>
-                    <div class="space-y-3">
+                <h2 class="text-2xl font-semibold text-[#36454F] mb-6">Get In Touch</h2>
+                <div class="space-y-6 text-[#36454F]">
+                    <p class="leading-relaxed">I'd love to connect! Whether you have a project in mind or want cafe recommendations, feel free to reach out.</p>
+                    <div class="space-y-4">
                         <div class="flex items-center space-x-3">
-                            <svg class="w-5 h-5 text-[#87A96B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-5 h-5 text-[#36454F] opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                             </svg>
-                            <a class="underline" href="mailto:Kennypham12323@gmail.com">Kennypham12323@gmail.com</a>
+                            <a class="hover-link" href="mailto:Kennypham12323@gmail.com">Kennypham12323@gmail.com</a>
                         </div>
                         <div class="flex items-center space-x-3">
-                            <svg class="w-5 h-5 text-[#87A96B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-5 h-5 text-[#36454F] opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                             </svg>
                             <span>Irvine, CA</span>
                         </div>
                         <div class="flex items-center space-x-3">
-                            <svg class="w-5 h-5 text-[#87A96B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-5 h-5 text-[#36454F] opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h2l3 7-1.34 2.68A2 2 0 008 17h8"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 17a2 2 0 104 0 2 2 0 00-4 0zM8 17a2 2 0 104 0 2 2 0 00-4 0z"/>
                             </svg>
-                            <a class="underline" href="tel:19496646794">949-664-6794</a>
+                            <a class="hover-link" href="tel:19496646794">949-664-6794</a>
                         </div>
                     </div>
-                    <div class="mt-6 p-4 bg-[#F5F5DC] rounded-lg space-y-2">
-                        <p class="text-sm">LinkedIn: <a class="underline" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/kenny-pham-a49723245/">View Profile</a></p>
-                        <p class="text-sm">GitHub: <a class="underline" target="_blank" rel="noopener noreferrer" href="https://github.com/kkphamm">@kkphamm</a></p>
+                    <div class="mt-8 p-6 bg-[#F5F5DC] rounded-lg space-y-3">
+                        <p class="text-sm">LinkedIn: <a class="hover-link" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/kenny-pham-a49723245/">View Profile</a></p>
+                        <p class="text-sm">GitHub: <a class="hover-link" target="_blank" rel="noopener noreferrer" href="https://github.com/kkphamm">@kkphamm</a></p>
                     </div>
                 </div>
             `,
             hobbies: `
-                <h2 class="text-2xl font-semibold text-[#36454F] mb-4">Hobbies</h2>
-                <div class="space-y-4">
-                    <div class="p-4 border-l-4 border-[#87A96B] bg-[#F5F5DC] rounded-r-lg">
-                        <h3 class="font-medium text-[#36454F] mb-2">Matcha, Coffee, and Cafés</h3>
-                        <p class="text-sm text-[#36454F]">I love getting Matcha and Coffee and trying new Cafes! Please reach out for any reccomendations.</p>
+                <h2 class="text-2xl font-semibold text-[#36454F] mb-6">Hobbies</h2>
+                <div class="space-y-6">
+                    <div class="p-6 border-l-4 border-[#36454F] border-opacity-30 bg-[#F5F5DC] rounded-r-lg">
+                        <h3 class="font-medium text-[#36454F] mb-3">Matcha, Coffee, and Cafés</h3>
+                        <p class="text-sm text-[#36454F] leading-relaxed">I love getting Matcha and Coffee and trying new Cafes! Please reach out for any reccomendations.</p>
                     </div>
-                    <div class="p-4 border-l-4 border-[#87A96B] bg-[#F5F5DC] rounded-r-lg">
-                        <h3 class="font-medium text-[#36454F] mb-2">Weightlifting</h3>
-                        <p class="text-sm text-[#36454F]">I enjoy weightlifting in my free time. I usually go to the gym 5-6 days per week.</p>
+                    <div class="p-6 border-l-4 border-[#36454F] border-opacity-30 bg-[#F5F5DC] rounded-r-lg">
+                        <h3 class="font-medium text-[#36454F] mb-3">Weightlifting</h3>
+                        <p class="text-sm text-[#36454F] leading-relaxed">I enjoy weightlifting in my free time. I usually go to the gym 5-6 days per week.</p>
+                    </div>
+                </div>
+            `,
+            experience: `
+                <h2 class="text-2xl font-semibold text-[#36454F] mb-6">Work Experience</h2>
+                <div class="space-y-6">
+                    <div class="p-6 border border-[#36454F] border-opacity-20 rounded-lg bg-[#F5F5DC]">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-medium text-[#36454F]">Boba Barista (Part-Time)</h3>
+                            <span class="text-sm text-[#87A96B] font-medium">August 2024 – August 2025</span>
+                        </div>
+                        <p class="text-sm text-[#36454F] font-medium mb-3">RedStraw Tea Bar, California</p>
+                        <ul class="text-sm text-[#36454F] space-y-2">
+                            <li class="flex items-start">
+                                <span class="text-[#87A96B] mr-2">•</span>
+                                <span>Delivered exceptional customer service to foster a welcoming and efficient environment</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-[#87A96B] mr-2">•</span>
+                                <span>Collaborated with baristas to ensure seamless operations during high-volume hours</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-6 border border-[#36454F] border-opacity-20 rounded-lg bg-[#F5F5DC]">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-medium text-[#36454F]">Quality Assurance Assistant Intern</h3>
+                            <span class="text-sm text-[#87A96B] font-medium">June 2023 – August 2023</span>
+                        </div>
+                        <p class="text-sm text-[#36454F] font-medium mb-3">Marvin Test Solutions, Irvine, CA</p>
+                        <ul class="text-sm text-[#36454F] space-y-2">
+                            <li class="flex items-start">
+                                <span class="text-[#87A96B] mr-2">•</span>
+                                <span>Performed data entry and collection in MS Excel, ensuring data integrity for analysis</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-[#87A96B] mr-2">•</span>
+                                <span>Supported HAZMAT collection procedures, maintaining compliance with company standards</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-[#87A96B] mr-2">•</span>
+                                <span>Assisted with equipment collection and calibration to ensure data accuracy across systems</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             `
@@ -473,17 +549,14 @@ class DesktopEnvironment {
         const gridRect = iconGrid.getBoundingClientRect();
         const desktopRect = document.getElementById('desktop').getBoundingClientRect();
         
-        // Calculate relative positions within the grid (2x2 square)
-        const iconSpacing = 100; // Space between icons
+        // Calculate relative positions within the grid (column layout for 5 icons)
+        const iconSpacing = 100; // Space between icons vertically
         const startX = 20; // Left padding
         const startY = 20; // Top padding
         
         icons.forEach((icon, index) => {
-            const row = Math.floor(index / 2); // 0 or 1
-            const col = index % 2; // 0 or 1
-            
-            const x = startX + (col * iconSpacing);
-            const y = startY + (row * iconSpacing);
+            const x = startX;
+            const y = startY + (index * iconSpacing);
             
             icon.style.left = `${x}px`;
             icon.style.top = `${y}px`;
@@ -565,6 +638,8 @@ class DesktopEnvironment {
     }
     
     setupMusicPlayer() {
+        const musicToggle = document.getElementById('music-toggle');
+        const musicPlayer = document.getElementById('music-player');
         const playPauseBtn = document.getElementById('play-pause-btn');
         const playIcon = document.getElementById('play-icon');
         const pauseIcon = document.getElementById('pause-icon');
@@ -573,6 +648,22 @@ class DesktopEnvironment {
         const volumeWidget = document.getElementById('volume-widget');
         const volumeToggle = document.getElementById('volume-toggle');
         const trackStatus = document.getElementById('track-status');
+        
+        // Toggle music player visibility
+        let playerVisible = false;
+        musicToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playerVisible = !playerVisible;
+            musicPlayer.style.display = playerVisible ? 'flex' : 'none';
+        });
+        
+        // Close music player when clicking outside
+        document.addEventListener('click', (e) => {
+            if (playerVisible && !musicPlayer.contains(e.target) && e.target !== musicToggle) {
+                playerVisible = false;
+                musicPlayer.style.display = 'none';
+            }
+        });
         
         // Audio playlist
         const playlist = [
