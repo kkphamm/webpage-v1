@@ -26,14 +26,11 @@ A desktop environment-inspired portfolio website built with vanilla HTML, CSS, a
 ├── styles.css          # CSS styles
 ├── script.js           # JavaScript functionality
 ├── images/             # Image assets
-│   ├── dancing_ducky.gif
-│   └── spinning_disk.gif
+│   ├── images...
 └── music/              # Audio files
     ├── track1.mp3
     ├── track2.mp3
-    ├── track3.mp3
-    ├── track4.mp3
-    └── track5.mp3
+    ├── ...
 ```
 
 ## Usage
